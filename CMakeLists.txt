@@ -52,7 +52,9 @@ else()
         option(use_openssl "set use_openssl to ON if openssl is to be used, set to OFF to not use openssl" OFF)
         option(use_socketio "set use_socketio to ON if socketio is to be included in the library, set to OFF if a different implementation will be provided" OFF)
     else()
-        option(use_openssl "set use_openssl to ON if openssl is to be used, set to OFF to not use openssl" ON)
+        # Default to not using OpenSSL on Linux in this workspace since the
+        # user has chosen to disable OpenSSL-related functionality.
+        option(use_openssl "set use_openssl to ON if openssl is to be used, set to OFF to not use openssl" OFF)
         option(use_socketio "set use_socketio to ON if socketio is to be included in the library, set to OFF if a different implementation will be provided" ON)
     endif()
     option(use_mbedtls "set use_mbedtls to ON if mbedtls is to be used, set to OFF to not use mbedtls" OFF)

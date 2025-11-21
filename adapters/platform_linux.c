@@ -55,8 +55,14 @@ const IO_INTERFACE_DESCRIPTION* platform_get_default_tlsio(void)
 #elif USE_BEARSSL
     return tlsio_bearssl_get_interface_description();
 #else
-    // Default to openssl
+    /* Default: prefer OpenSSL only when compiled with USE_OPENSSL. If
+       OpenSSL support is not enabled, return NULL so callers can detect
+       that no TLS provider is available. */
+#ifdef USE_OPENSSL
     return tlsio_openssl_get_interface_description();
+#else
+    return NULL;
+#endif
 #endif
 }
 
